@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0b0a">
+  <meta name="description" content="Живая музыка, сценический свет и режиссура свадеб, юбилеев и корпоративов в Москве и Московской области. Прямой продюсерский продакшн без посредников.">
+  <title>OLGA STAGE & EVENT — живая музыка и режиссура событий</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* 04 — интерактивный квиз: стили изолированы внутри секции */
+    .olga-quiz .olga-quiz__grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin: 0;
+    }
+    .olga-quiz .olga-quiz__step {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      min-height: 520px;
+      padding: 30px;
+      border: 1px solid var(--line);
+      background: var(--bg-soft);
+    }
+    .olga-quiz .olga-quiz__number {
+      margin-bottom: 45px;
+      color: var(--gold);
+      font-family: var(--font-serif);
+      font-size: 26px;
+      font-style: italic;
+    }
+    .olga-quiz .olga-quiz__title {
+      margin-bottom: 8px;
+      font-family: var(--font-serif);
+      font-size: 26px;
+      font-weight: 400;
+      line-height: 1.25;
+    }
+    .olga-quiz .olga-quiz__hint {
+      margin-bottom: 28px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .olga-quiz .olga-quiz__options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .olga-quiz .olga-quiz__option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      padding: 13px;
+      border: 1px solid rgba(255, 255, 255, .09);
+      background: transparent;
+      color: #b8b1a6;
+      font-size: 11px;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color .25s ease, color .25s ease, background-color .25s ease;
+    }
+    .olga-quiz .olga-quiz__option:hover,
+    .olga-quiz .olga-quiz__option.is-selected {
+      border-color: var(--gold-dark);
+      background: rgba(216, 180, 119, .06);
+      color: var(--gold-light);
+    }
+    .olga-quiz .olga-quiz__option-meta {
+      flex: none;
+      color: var(--muted);
+      font-size: 10px;
+      text-align: right;
+    }
+    .olga-quiz .olga-quiz__option.is-selected .olga-quiz__option-meta {
+      color: var(--gold-light);
+    }
+    .olga-quiz .olga-quiz__fields {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+    .olga-quiz .olga-quiz__label {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--muted);
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .olga-quiz .olga-quiz__input {
+      width: 100%;
+      padding: 11px 0;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      border-radius: 0;
+      outline: none;
+      background: transparent;
+      color: var(--text);
+      color-scheme: dark;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      transition: border-color .25s ease;
+    }
+    .olga-quiz .olga-quiz__input:focus {
+      border-bottom-color: var(--gold-light);
+    }
+    .olga-quiz .olga-quiz__input::placeholder {
+      color: #777168;
+    }
+    .olga-quiz .olga-quiz__messengers {
+      display: flex;
+      gap: 6px;
+    }
+    .olga-quiz .olga-quiz__messenger {
+      flex: 1;
+      min-width: 0;
+      padding: 10px 6px;
+      border: 1px solid rgba(255, 255, 255, .09);
+      background: transparent;
+      color: var(--muted);
+      font-size: 11px;
+      cursor: pointer;
+      transition: border-color .25s ease, color .25s ease, background-color .25s ease;
+    }
+    .olga-quiz .olga-quiz__messenger:hover,
+    .olga-quiz .olga-quiz__messenger.is-selected {
+      border-color: var(--gold-dark);
+      background: rgba(216, 180, 119, .06);
+      color: var(--gold-light);
+    }
+    .olga-quiz .olga-quiz__summary {
+      margin-top: auto;
+      margin-bottom: 24px;
+      padding: 16px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.7;
+    }
+    .olga-quiz .olga-quiz__summary strong {
+      color: var(--gold-light);
+      font-weight: 500;
+    }
+    .olga-quiz .olga-quiz__submit {
+      width: 100%;
+      padding: 16px 20px;
+      border: 0;
+      background: var(--gold);
+      color: #17130d;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color .25s ease, transform .25s ease;
+    }
+    .olga-quiz .olga-quiz__submit:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+    }
+    .olga-quiz .olga-quiz__status {
+      display: none;
+      margin-top: 14px;
+      color: var(--gold-light);
+      font-size: 11px;
+      line-height: 1.6;
+    }
+    @media (max-width: 960px) {
+      .olga-quiz .olga-quiz__grid { grid-template-columns: 1fr; }
+      .olga-quiz .olga-quiz__step { min-height: 0; }
+    }
+    @media (max-width: 480px) {
+      .olga-quiz .olga-quiz__step { padding: 24px; }
+      .olga-quiz .olga-quiz__number { margin-bottom: 30px; }
+    }
+  </style>
+  <script src="script.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">К содержанию</a>
+
+  <header class="site-header" data-header>
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="OLGA STAGE & EVENT — к началу страницы">
+        <span class="brand-name">OLGA</span>
+        <span class="brand-subtitle">Stage & Event</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Основная навигация">
+        <a href="#philosophy">Философия</a>
+        <a href="#program">Программы и цены</a>
+        <a href="#atmosphere">Атмосфера</a>
+        <a href="#calculator">Расчет события</a>
+      </nav>
+
+      <div class="nav-actions">
+        <span class="nav-location">Москва + МО</span>
+        <a class="nav-cta" href="#contact">Обсудить событие <span aria-hidden="true">↗</span></a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Открыть меню">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+      <nav aria-label="Мобильная навигация">
+        <a href="#philosophy"><span>01</span>Философия</a>
+        <a href="#program"><span>02</span>Программы и цены</a>
+        <a href="#atmosphere"><span>03</span>Атмосфера</a>
+        <a href="#calculator"><span>04</span>Расчет события</a>
+      </nav>
+      <div class="mobile-menu-footer">
+        <span>Москва и Московская область</span>
+        <a href="#contact">Связаться с продюсером ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <div class="eyebrow"><span></span> Музыка и продакшн событий</div>
+          <h1 id="hero-title">Живая музыка,<br>свет и режиссура<br><em>вашего события</em></h1>
+          <p class="hero-sub">От камерного выступления до праздника под ключ — собственные артисты, техническое обеспечение и личный контроль продюсера.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#calculator">Проверить свободную дату <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="#program">Программы и цены <span aria-hidden="true">↓</span></a>
+          </div>
+          <a class="hero-price" href="#program">
+            <span>Камерный формат<small>Сольный музыкант</small></span>
+            <strong>от 15 000 ₽</strong>
+            <b aria-hidden="true">→</b>
+          </a>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-frame">
+            <div class="hero-image-wrap">
+              <img class="hero-image" src="stage-hero.jpg" alt="Микрофон артиста на сцене в теплом свете софитов" fetchpriority="high">
+            </div>
+            <div class="hero-frame-shade" aria-hidden="true"></div>
+            <div class="hero-frame-top"><span>OLGA STAGE</span><span>LIVE / 2026</span></div>
+            <div class="hero-frame-caption">
+              <span>Сцена • Свет • Эмоции</span>
+              <small>Нажмите на ладонь, чтобы взять микрофон</small>
+            </div>
+            <button class="hero-expand" type="button" aria-label="Взять микрофон и открыть фото" aria-expanded="false" aria-controls="photo-portal">
+              <svg viewBox="0 0 32 32" aria-hidden="true">
+                <path d="M7 20v-7l2-2v5l2-7c.5-1.5 2.5-1 2.3.5L13 14l2-5c.6-1.4 2.5-.7 2 .8L16 15l2-3c.9-1.2 2.4-.2 1.7 1.1l-3.2 6.2c-.6 1.2-1.8 2-3.2 2H11c-2.2 0-4-1.8-4-4Z"/>
+                <path d="m21 4 5 7m-4-9 3-1 4 6-2 2-3-1m-2 2-2 3"/>
+              </svg>
+              <span class="hero-expand-label">Взять микрофон</span>
+            </button>
+          </div>
+          <span class="hero-media-label" aria-hidden="true">Live performance</span>
+        </div>
+      </div>
+
+      <div class="container hero-bottom">
+        <a class="scroll-cue" href="#philosophy"><span aria-hidden="true"></span> Листайте, чтобы узнать больше</a>
+        <div class="hero-meta"><span>Москва и Московская область</span><span>Сезон 2026</span></div>
+        <div class="hero-saving"><strong>до 30%</strong><span>экономии за счет собственной<br>базы артистов и техники</span></div>
+      </div>
+    </section>
+
+    <section class="section section-light philosophy" id="philosophy">
+      <div class="container">
+        <div class="section-heading">
+          <div><span class="section-number">01</span><span class="section-tag">Философия</span></div>
+          <h2>Не набор подрядчиков,<br>а <em>единый продюсерский центр</em><br>вашего вечера</h2>
+          <p>Вы обсуждаете задачу напрямую с командой, которая отвечает за музыку, сцену, свет и тайминг праздника.</p>
+        </div>
+
+        <div class="philosophy-grid">
+          <div class="philosophy-story">
+            <figure class="olga-portrait" data-olga-reveal>
+              <div class="olga-portrait-mask">
+                <img src="olga-editorial.webp?v=3" alt="Ольга — руководитель и продюсер OLGA STAGE & EVENT" loading="lazy">
+                <div class="olga-photo-quote">
+                  <p>Моя задача — чтобы Вы проживали каждую минуту праздника, а не следили за таймингом и звуком</p>
+                  <span>— Ольга</span>
+                </div>
+              </div>
+              <figcaption><span>Руководитель и продюсер</span><strong>Ольга</strong></figcaption>
+            </figure>
+          </div>
+          <div class="philosophy-side">
+            <div class="pillars">
+              <article class="pillar"><span>I.</span><div><h3>Собственный состав артистов</h3><p>Вокалисты, музыканты и шоу-номера напрямую, без двойной комиссии агентств.</p></div></article>
+              <article class="pillar"><span>II.</span><div><h3>Концертный свет и звук</h3><p>Технический райдер и звукорежиссер превращают площадку в полноценную сцену.</p></div></article>
+              <article class="pillar"><span>III.</span><div><h3>Режиссура и личный контроль</h3><p>Прозрачная смета, поминутный тайминг и ответственность за атмосферу в зале.</p></div></article>
+            </div>
+            <div class="photo-rotation" data-photo-rotation aria-label="Нарезка фотографий живых выступлений">
+              <div class="rotation-frame">
+                <img class="rotation-image" data-rotation-current src="stage-solo-horizontal.jpg" alt="Живое выступление на сцене" loading="lazy">
+                <img class="rotation-image rotation-next" data-rotation-next src="stage-dance-vertical.jpg" alt="" aria-hidden="true">
+              </div>
+              <div class="rotation-meta"><span>Живые кадры • случайная нарезка</span><span data-rotation-counter>01 / 07</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark program" id="program">
+      <div class="container">
+        <div class="section-heading program-heading">
+          <div><span class="section-number">02</span><span class="section-tag">Программы и цены</span></div>
+          <h2>Формат под ваше событие.<br><em>Стоимость без сюрпризов</em></h2>
+          <p>Наведите на программу, чтобы увидеть медиа-превью и детали формата.</p>
+        </div>
+
+        <div class="program-layout">
+          <div class="program-list">
+            <a class="program-item is-active" href="#calculator" data-index="01" data-title="Сольный музыкант на welcome" data-description="Вертикальный кадр 4:5 • фото Retina-качества или видео-луп 6 секунд">
+              <span class="program-index">01</span>
+              <span class="program-info"><strong>Сольное выступление музыканта</strong><small>1 час • Welcome-зона, фуршет или камерный ужин</small><span class="program-action">Уточнить дату →</span></span>
+              <span class="program-price">от 15 000 ₽</span>
+            </a>
+            <a class="program-item" href="#calculator" data-index="02" data-title="Артисты и шоу-программа" data-description="Вертикальный кадр 4:5 • динамичный фоторепортаж или видео-луп 8 секунд">
+              <span class="program-index">02</span>
+              <span class="program-info"><strong>Выступление артистов и шоу</strong><small>1 час 15 минут • Сценические номера и кульминация вечера</small><span class="program-action">Запросить промо →</span></span>
+              <span class="program-price">от 20 000 ₽</span>
+            </a>
+            <a class="program-item" href="#calculator" data-index="03" data-title="Живой состав — кавер-группа" data-description="Концертное видео 60 fps • теплые софиты, полный состав и энергия зала">
+              <span class="program-index">03</span>
+              <span class="program-info"><strong>Живой состав: кавер-группа</strong><small>1 час живого звука • Актуальные хиты и энергия танцпола</small><span class="program-action">Репертуар и райдер →</span></span>
+              <span class="program-price">от 100 000 ₽</span>
+            </a>
+            <a class="program-item" href="#calculator" data-index="04" data-title="Световое и техническое обеспечение" data-description="Архитектурная съемка зала • сцена, линейные массивы и геометрия света">
+              <span class="program-index">04</span>
+              <span class="program-info"><strong>Свет и техническое обеспечение</strong><small>Комплекс под зал • Звук, свет, монтаж и звукорежиссер</small><span class="program-action">Рассчитать под зал →</span></span>
+              <span class="program-price">от 100 000 ₽</span>
+            </a>
+            <a class="program-item" href="#calculator" data-index="05" data-title="Организация события под ключ" data-description="Редакционная серия кадров • атмосфера торжества от welcome до финала">
+              <span class="program-index">05</span>
+              <span class="program-info"><strong>Событие под ключ</strong><small>Площадка, концепция, артисты, техника и координация</small><span class="program-action">Обсудить концепцию →</span></span>
+              <span class="program-price">по смете</span>
+            </a>
+          </div>
+
+          <aside class="program-preview" aria-live="polite">
+            <img class="preview-image" data-preview-image src="sax-vertical.jpg" alt="Саксофонист — сольное музыкальное сопровождение" loading="lazy">
+            <div class="preview-light" aria-hidden="true"></div>
+            <div class="preview-top"><span>Медиа-превью</span><span>4 : 5</span></div>
+            <span class="preview-number" data-preview-index>01</span>
+            <div class="preview-content">
+              <span class="preview-kicker">Фото / видео</span>
+              <h3 data-preview-title>Сольный музыкант на welcome</h3>
+              <p data-preview-description>Вертикальный кадр 4:5 • фото Retina-качества или видео-луп 6 секунд</p>
+            </div>
+            <button class="preview-video-open" type="button" data-preview-video-open aria-label="Открыть видео: Выступление артистов и шоу" aria-controls="live-video-modal" hidden>
+              <span class="preview-video-hint">Открыть видео ↗</span>
+            </button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-light atmosphere" id="atmosphere">
+      <div class="container">
+        <div class="section-heading">
+          <div><span class="section-number">03</span><span class="section-tag">Атмосфера</span></div>
+          <h2>Живые моменты.<br><em>Без постановочной суеты</em></h2>
+          <p>Нажмите на фотографию — она медленно выйдет из подсвеченной рамки. Двигайте мышью, чтобы рассмотреть детали через лупу.</p>
+        </div>
+        <div class="atmosphere-grid">
+          <article class="atmosphere-card">
+            <button class="atmosphere-media" type="button" aria-label="Открыть фотографию из рамки" aria-expanded="false" aria-controls="photo-portal"><img src="sax-vertical.jpg" alt="Саксофонист во время живого выступления" loading="lazy"></button>
+            <span>Кадр А / Живой саксофон</span><h3>Звук и харизма</h3><p>Живой саксофон, теплый свет и атмосфера выступления в центре события.</p>
+          </article>
+          <article class="atmosphere-card">
+            <button class="atmosphere-media" type="button" aria-label="Открыть фотографию из рамки" aria-expanded="false" aria-controls="photo-portal"><img src="solo-vertical.jpg" alt="Сольное выступление артиста на сцене" loading="lazy"></button>
+            <span>Кадр Б / Сольная сцена</span><h3>Голос и харизма</h3><p>Крупный план артиста, живой вокал и контакт со зрителями.</p>
+          </article>
+          <article class="atmosphere-card atmosphere-card-wide">
+            <button class="atmosphere-media" type="button" aria-label="Открыть фотографию из рамки" aria-expanded="false" aria-controls="photo-portal"><img src="sax-soft.png" alt="Саксофонист и детали живого выступления" loading="lazy"></button>
+            <span>Кадр В / Саксофон крупно</span><h3>Детали живого звука</h3><p>Крупный план музыканта, мягкий свет и нюансы живого исполнения.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark calculator olga-quiz" id="calculator">
+      <div class="container">
+        <div class="section-heading">
+          <div><span class="section-number">04</span><span class="section-tag">Персональный расчет</span></div>
+          <h2>Соберите программу вечера<br><em>за три простых шага</em></h2>
+          <p>Отметьте формат и желаемое наполнение — проверим свободные даты артистов и подготовим точную смету без агентской наценки.</p>
+        </div>
+
+        <form id="eventQuizForm" class="olga-quiz__grid">
+          <div class="olga-quiz__step">
+            <span class="olga-quiz__number">01</span>
+            <h3 class="olga-quiz__title">Формат события</h3>
+            <p class="olga-quiz__hint">Выберите один вариант</p>
+            <div class="olga-quiz__options" data-group="format" role="group" aria-label="Формат события">
+              <button type="button" class="olga-quiz__option is-selected" data-value="Свадьба" aria-pressed="true">
+                <span>Свадьба</span>
+                <span class="olga-quiz__option-meta">Усадьба / ресторан</span>
+              </button>
+              <button type="button" class="olga-quiz__option" data-value="Корпоратив" aria-pressed="false">
+                <span>Корпоратив</span>
+                <span class="olga-quiz__option-meta">Лофт / банкетный зал</span>
+              </button>
+              <button type="button" class="olga-quiz__option" data-value="Юбилей или частный ужин" aria-pressed="false">
+                <span>Юбилей</span>
+                <span class="olga-quiz__option-meta">Камерный / большой</span>
+              </button>
+              <button type="button" class="olga-quiz__option" data-value="Событие под ключ" aria-pressed="false">
+                <span>Событие под ключ</span>
+                <span class="olga-quiz__option-meta">Полная режиссура</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="olga-quiz__step">
+            <span class="olga-quiz__number">02</span>
+            <h3 class="olga-quiz__title">Наполнение вечера</h3>
+            <p class="olga-quiz__hint">Можно выбрать несколько позиций</p>
+            <div class="olga-quiz__options" data-group="services" role="group" aria-label="Наполнение вечера">
+              <button type="button" class="olga-quiz__option" data-value="Сольный музыкант (от 15 000 ₽)" data-price="15000" aria-pressed="false">
+                <span>Сольный музыкант</span>
+                <span class="olga-quiz__option-meta">от 15 000 ₽</span>
+              </button>
+              <button type="button" class="olga-quiz__option" data-value="Артисты и шоу (от 20 000 ₽)" data-price="20000" aria-pressed="false">
+                <span>Шоу-программа</span>
+                <span class="olga-quiz__option-meta">от 20 000 ₽</span>
+              </button>
+              <button type="button" class="olga-quiz__option is-selected" data-value="Кавер-группа (от 100 000 ₽)" data-price="100000" aria-pressed="true">
+                <span>Живой состав: кавер-группа</span>
+                <span class="olga-quiz__option-meta">от 100 000 ₽</span>
+              </button>
+              <button type="button" class="olga-quiz__option" data-value="Свет и звук (от 100 000 ₽)" data-price="100000" aria-pressed="false">
+                <span>Свет и звук под зал</span>
+                <span class="olga-quiz__option-meta">от 100 000 ₽</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="olga-quiz__step">
+            <span class="olga-quiz__number">03</span>
+            <h3 class="olga-quiz__title">Дата и контакт</h3>
+            <p class="olga-quiz__hint">Укажите, куда прислать расчет и промо</p>
+
+            <div class="olga-quiz__fields">
+              <div>
+                <label class="olga-quiz__label" for="eventDate">Планируемая дата события</label>
+                <input type="date" id="eventDate" class="olga-quiz__input">
+              </div>
+
+              <div>
+                <span class="olga-quiz__label" id="quizChannelLabel">Удобный способ связи</span>
+                <div class="olga-quiz__messengers" role="group" aria-labelledby="quizChannelLabel">
+                  <button type="button" class="olga-quiz__messenger is-selected" data-channel="Telegram" aria-pressed="true">Telegram</button>
+                  <button type="button" class="olga-quiz__messenger" data-channel="WhatsApp" aria-pressed="false">WhatsApp</button>
+                  <button type="button" class="olga-quiz__messenger" data-channel="Телефон" aria-pressed="false">Телефон</button>
+                </div>
+              </div>
+
+              <div>
+                <label class="olga-quiz__label" for="clientContact">Ваш телефон или @username</label>
+                <input type="text" id="clientContact" class="olga-quiz__input" placeholder="+7 (999) 000-00-00 или @nik" required>
+              </div>
+            </div>
+
+            <div class="olga-quiz__summary" id="quizSummary" aria-live="polite">
+              Выбрано: <strong>Свадьба</strong> • Живой состав: кавер-группа • Ориентир: <strong>от 100 000 ₽</strong>
+            </div>
+
+            <button type="submit" class="olga-quiz__submit">Получить расчет и проверить дату ↗</button>
+            <div id="quizStatus" class="olga-quiz__status" role="status" aria-live="polite"></div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container contact-inner">
+        <span class="section-tag">Прямой контакт без посредников</span>
+        <h2>Давайте обсудим<br><em>ваш праздник</em></h2>
+        <p>Дата, площадка и пожелания — этого достаточно для первого разговора.</p>
+        <div class="contact-links" aria-label="Каналы связи">
+          <span class="contact-channel">Telegram <b aria-hidden="true">↗</b></span>
+          <span class="contact-channel">WhatsApp <b aria-hidden="true">↗</b></span>
+          <a class="contact-channel" href="tel:+70000000000">+7 (000) 000-00-00 <b aria-hidden="true">↗</b></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand" href="#top"><span class="brand-name">OLGA</span><span class="brand-subtitle">Stage & Event</span></a>
+      <span>© 2026 OLGA STAGE & EVENT</span>
+      <span>Москва и Московская область</span>
+    </div>
+  </footer>
+
+  <dialog class="photo-portal" id="photo-portal" aria-label="Увеличенная фотография с лупой">
+    <div class="photo-portal-backdrop" aria-hidden="true"></div>
+    <span class="photo-portal-hatch" aria-hidden="true"></span>
+    <figure class="photo-portal-figure">
+      <img class="photo-portal-image" src="stage-dance-vertical.jpg" alt="">
+      <span class="photo-portal-lens" aria-hidden="true"></span>
+    </figure>
+    <div class="photo-portal-caption">
+      <span>Двигайте мышью, чтобы рассмотреть детали</span>
+      <small>Нажмите в любое место — фото вернется в свою рамку</small>
+    </div>
+    <button class="photo-portal-close" type="button" aria-label="Вернуть фотографию в рамку">×</button>
+  </dialog>
+
+  <dialog class="live-video-modal" id="live-video-modal" aria-labelledby="live-video-title">
+    <div class="live-video-frame">
+      <div class="live-video-header">
+        <div>
+          <span class="live-video-kicker">OLGA STAGE & EVENT</span>
+          <h2 id="live-video-title">Выступление артистов и шоу</h2>
+        </div>
+        <button class="live-video-close" type="button" data-live-video-close aria-label="Закрыть видео" autofocus>×</button>
+      </div>
+      <video class="live-video-player" id="live-band-video" controls preload="metadata" playsinline poster="solo-vertical.jpg">
+        <source src="live-band-2.mp4" type="video/mp4">
+        Ваш браузер не поддерживает воспроизведение видео.
+      </video>
+      <p class="live-video-note">Видео не запускается автоматически • нажмите на затемненное поле, чтобы закрыть</p>
+    </div>
+  </dialog>
+
+  <script>
+    (function() {
+      var quizRoot = document.getElementById('calculator');
+      if (!quizRoot) return;
+
+      var formatBtns = quizRoot.querySelectorAll('[data-group="format"] .olga-quiz__option');
+      var serviceBtns = quizRoot.querySelectorAll('[data-group="services"] .olga-quiz__option');
+      var msgBtns = quizRoot.querySelectorAll('.olga-quiz__messenger');
+      var summaryEl = document.getElementById('quizSummary');
+      var statusEl = document.getElementById('quizStatus');
+      var form = document.getElementById('eventQuizForm');
+
+      function updateSummary() {
+        var selectedFormat = quizRoot.querySelector('[data-group="format"] .olga-quiz__option.is-selected');
+        var formatText = selectedFormat ? selectedFormat.getAttribute('data-value') : 'Событие';
+
+        var selectedServices = [];
+        var totalMin = 0;
+        serviceBtns.forEach(function(btn) {
+          if (btn.classList.contains('is-selected')) {
+            selectedServices.push(btn.querySelector('span').textContent);
+            totalMin += parseInt(btn.getAttribute('data-price') || '0', 10);
+          }
+        });
+
+        var servicesStr = selectedServices.length ? selectedServices.join(', ') : 'Подбор по запросу';
+        var priceStr = totalMin > 0 ? ('от ' + totalMin.toLocaleString('ru-RU') + ' ₽') : 'по смете';
+
+        summaryEl.innerHTML = 'Выбрано: <strong>' + formatText + '</strong> • ' + servicesStr + ' • Ориентир: <strong>' + priceStr + '</strong>';
+      }
+
+      formatBtns.forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          formatBtns.forEach(function(b) {
+            b.classList.remove('is-selected');
+            b.setAttribute('aria-pressed', 'false');
+          });
+          this.classList.add('is-selected');
+          this.setAttribute('aria-pressed', 'true');
+          updateSummary();
+        });
+      });
+
+      serviceBtns.forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          this.classList.toggle('is-selected');
+          this.setAttribute('aria-pressed', String(this.classList.contains('is-selected')));
+          updateSummary();
+        });
+      });
+
+      msgBtns.forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          msgBtns.forEach(function(b) {
+            b.classList.remove('is-selected');
+            b.setAttribute('aria-pressed', 'false');
+          });
+          this.classList.add('is-selected');
+          this.setAttribute('aria-pressed', 'true');
+        });
+      });
+
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        var contact = document.getElementById('clientContact').value.trim();
+        var dateVal = document.getElementById('eventDate').value || 'дата уточняется';
+        var channel = quizRoot.querySelector('.olga-quiz__messenger.is-selected').getAttribute('data-channel');
+
+        if (!contact) return;
+
+        statusEl.style.display = 'block';
+        statusEl.textContent = 'Заявка сформирована (' + dateVal + ', связь через ' + channel + ': ' + contact + '). Подключите сюда ваш обработчик отправки или ссылку на мессенджер.';
+      });
+    })();
+  </script>
+</body>
+</html>
