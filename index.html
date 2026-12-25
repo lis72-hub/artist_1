@@ -257,11 +257,41 @@
               <small>Нажмите на ладонь, чтобы взять микрофон</small>
             </div>
             <button class="hero-expand" type="button" aria-label="Взять микрофон и открыть фото" aria-expanded="false" aria-controls="photo-portal">
-              <svg viewBox="0 0 32 32" aria-hidden="true">
-                <path d="M7 20v-7l2-2v5l2-7c.5-1.5 2.5-1 2.3.5L13 14l2-5c.6-1.4 2.5-.7 2 .8L16 15l2-3c.9-1.2 2.4-.2 1.7 1.1l-3.2 6.2c-.6 1.2-1.8 2-3.2 2H11c-2.2 0-4-1.8-4-4Z"/>
-                <path d="m21 4 5 7m-4-9 3-1 4 6-2 2-3-1m-2 2-2 3"/>
-              </svg>
-              <span class="hero-expand-label">Взять микрофон</span>
+              <span class="glove-tilt">
+                <svg class="glove-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="gloveSilk" x1="14" y1="10" x2="50" y2="54" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#FFFFFF"/>
+                      <stop offset="65%" stop-color="#F2EFE9"/>
+                      <stop offset="100%" stop-color="#D8D2C7"/>
+                    </linearGradient>
+                    <filter id="gloveShadow" x="-15%" y="-15%" width="130%" height="130%">
+                      <feDropShadow dx="0" dy="2" stdDeviation="1.8" flood-color="#000000" flood-opacity="0.55"/>
+                    </filter>
+                  </defs>
+                  <g filter="url(#gloveShadow)">
+                    <path d="M18 46.5L36.5 51.5L34.5 58.5C34 60 32.3 60.8 30.8 60.4L16.5 56.5C15 56.1 14.1 54.5 14.5 53L16.5 46.5H18Z"
+                          fill="url(#gloveSilk)" stroke="#6E6A63" stroke-width="1.3" stroke-linejoin="round"/>
+                    <circle cx="20.5" cy="52.5" r="1.5" fill="#D4AF37" stroke="#6E6A63" stroke-width="0.7"/>
+                    <path d="M17.5 46.5C16.2 41.5 15.8 36.2 17.5 31.8C18.5 29.2 14.2 26.8 12.6 24.5C11.2 22.5 12.3 19.8 14.6 20.1C17.2 20.4 19.8 23.6 21.8 26.2"
+                          fill="url(#gloveSilk)" stroke="#6E6A63" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+                    <g class="glove-fingers">
+                      <path d="M21.5 26.5C22.4 20.2 24.2 12.2 25.8 9.2C26.8 7.3 29.6 7.8 29.4 10.1C29.1 13.8 27.9 20.5 27.6 23.2
+                               C29.1 16.5 31.5 9.2 33.2 6.8C34.4 5.1 37.2 5.9 36.7 8.2C35.8 12.5 33.8 19.8 33.1 23.5
+                               C35.1 17.5 37.8 11.4 39.5 9.5C40.8 8.1 43.3 9.2 42.5 11.3C41.1 15.2 38.6 21.6 37.6 25.2
+                               C39.6 20.6 42.2 16.2 43.8 14.8C45.1 13.7 47.2 15.0 46.2 16.9C44.5 20.3 41.2 26.8 39.6 31.8
+                               C38.1 36.6 37.8 42.5 36.5 47.5L17.5 46.5Z"
+                            fill="url(#gloveSilk)" stroke="#6E6A63" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M27.6 23.2C27.3 25.2 27.1 26.8 27.0 28.0" stroke="#8C877E" stroke-width="1.1" stroke-linecap="round"/>
+                      <path d="M33.1 23.5C32.6 25.5 32.2 27.2 32.0 28.5" stroke="#8C877E" stroke-width="1.1" stroke-linecap="round"/>
+                      <path d="M37.6 25.2C36.9 27.0 36.4 28.5 36.0 29.8" stroke="#8C877E" stroke-width="1.1" stroke-linecap="round"/>
+                      <path d="M24.2 31.5L22.5 42.5" stroke="#9C9588" stroke-width="1.15" stroke-linecap="round"/>
+                      <path d="M28.6 32.0L26.8 43.2" stroke="#9C9588" stroke-width="1.15" stroke-linecap="round"/>
+                      <path d="M32.8 32.8L31.0 43.8" stroke="#9C9588" stroke-width="1.15" stroke-linecap="round"/>
+                    </g>
+                  </g>
+                </svg>
+              </span>
             </button>
           </div>
           <span class="hero-media-label" aria-hidden="true">Live performance</span>
@@ -324,27 +354,68 @@
 
         <div class="program-layout">
           <div class="program-list">
-            <a class="program-item is-active" href="#calculator" data-index="01" data-title="Сольный музыкант на welcome" data-description="Вертикальный кадр 4:5 • фото Retina-качества или видео-луп 6 секунд">
+            <div class="program-item program-item--video is-active" data-video-widget data-index="01" data-title="Сольный музыкант на welcome" data-description="Вертикальный кадр 4:5 • фото Retina-качества или видео-луп 6 секунд" tabindex="0">
+              <span class="program-card-media" aria-hidden="true"><img src="sax-vertical.jpg" alt="" loading="lazy"></span>
               <span class="program-index">01</span>
-              <span class="program-info"><strong>Сольное выступление музыканта</strong><small>1 час • Welcome-зона, фуршет или камерный ужин</small><span class="program-action">Уточнить дату →</span></span>
+              <span class="program-info"><strong>Сольное выступление музыканта</strong><small>1 час • Welcome-зона, фуршет или камерный ужин</small><a class="program-action" href="#calculator">Уточнить дату →</a></span>
               <span class="program-price">от 15 000 ₽</span>
-            </a>
-            <a class="program-item" href="#calculator" data-index="02" data-title="Артисты и шоу-программа" data-description="Вертикальный кадр 4:5 • динамичный фоторепортаж или видео-луп 8 секунд">
+              <span class="program-video-preview" data-program-video-toggle role="button" tabindex="0" aria-label="Открыть видео" aria-expanded="false" aria-controls="program-video-01">
+                <video class="program-video-thumb" poster="sax-vertical.jpg" muted playsinline loop preload="metadata" aria-hidden="true" tabindex="-1">
+                  <source src="live-band-2.mp4" type="video/mp4">
+                </video>
+                <span class="program-video-play" aria-hidden="true"></span>
+              </span>
+              <span class="program-video" id="program-video-01" data-program-video>
+                <span class="program-video-inner">
+                  <video class="program-video-player" data-program-video-player poster="sax-vertical.jpg" playsinline muted loop controls preload="metadata">
+                    <source src="live-band-2.mp4" type="video/mp4">
+                  </video>
+                </span>
+                <button type="button" class="concierge-close-btn" data-close-media aria-label="Свернуть">
+                  <svg viewBox="0 0 16 16" aria-hidden="true">
+                    <path d="M3 3l10 10M13 3L3 13"/>
+                  </svg>
+                </button>
+              </span>
+            </div>
+            <div class="program-item program-item--video" data-video-widget data-index="02" data-title="Артисты и шоу-программа" data-description="Вертикальный кадр 4:5 • динамичный фоторепортаж или видео-луп 8 секунд" tabindex="0">
+              <span class="program-card-media" aria-hidden="true"><img src="solo-vertical.jpg" alt="" loading="lazy"></span>
               <span class="program-index">02</span>
-              <span class="program-info"><strong>Выступление артистов и шоу</strong><small>1 час 15 минут • Сценические номера и кульминация вечера</small><span class="program-action">Запросить промо →</span></span>
+              <span class="program-info"><strong>Выступление артистов и шоу</strong><small>1 час 15 минут • Сценические номера и кульминация вечера</small><a class="program-action" href="#calculator">Запросить промо →</a></span>
               <span class="program-price">от 20 000 ₽</span>
-            </a>
+              <span class="program-video-preview" data-program-video-toggle role="button" tabindex="0" aria-label="Открыть видео" aria-expanded="false" aria-controls="program-video-02">
+                <video class="program-video-thumb" poster="scene-poster.jpg" muted playsinline loop preload="metadata" aria-hidden="true" tabindex="-1">
+                  <source src="scene.mp4" type="video/mp4">
+                </video>
+                <span class="program-video-play" aria-hidden="true"></span>
+              </span>
+              <span class="program-video" id="program-video-02" data-program-video>
+                <span class="program-video-inner">
+                  <video class="program-video-player" data-program-video-player poster="scene-poster.jpg" playsinline muted loop controls preload="metadata">
+                    <source src="scene.mp4" type="video/mp4">
+                  </video>
+                </span>
+                <button type="button" class="concierge-close-btn" data-close-media aria-label="Свернуть">
+                  <svg viewBox="0 0 16 16" aria-hidden="true">
+                    <path d="M3 3l10 10M13 3L3 13"/>
+                  </svg>
+                </button>
+              </span>
+            </div>
             <a class="program-item" href="#calculator" data-index="03" data-title="Живой состав — кавер-группа" data-description="Концертное видео 60 fps • теплые софиты, полный состав и энергия зала">
+              <span class="program-card-media" aria-hidden="true"><img src="stage-dance-vertical.jpg" alt="" loading="lazy"></span>
               <span class="program-index">03</span>
               <span class="program-info"><strong>Живой состав: кавер-группа</strong><small>1 час живого звука • Актуальные хиты и энергия танцпола</small><span class="program-action">Репертуар и райдер →</span></span>
               <span class="program-price">от 100 000 ₽</span>
             </a>
             <a class="program-item" href="#calculator" data-index="04" data-title="Световое и техническое обеспечение" data-description="Архитектурная съемка зала • сцена, линейные массивы и геометрия света">
+              <span class="program-card-media" aria-hidden="true"><img src="stage-solo-horizontal.jpg" alt="" loading="lazy"></span>
               <span class="program-index">04</span>
               <span class="program-info"><strong>Свет и техническое обеспечение</strong><small>Комплекс под зал • Звук, свет, монтаж и звукорежиссер</small><span class="program-action">Рассчитать под зал →</span></span>
               <span class="program-price">от 100 000 ₽</span>
             </a>
             <a class="program-item" href="#calculator" data-index="05" data-title="Организация события под ключ" data-description="Редакционная серия кадров • атмосфера торжества от welcome до финала">
+              <span class="program-card-media" aria-hidden="true"><img src="stage-dance-horizontal.jpg" alt="" loading="lazy"></span>
               <span class="program-index">05</span>
               <span class="program-info"><strong>Событие под ключ</strong><small>Площадка, концепция, артисты, техника и координация</small><span class="program-action">Обсудить концепцию →</span></span>
               <span class="program-price">по смете</span>
@@ -487,6 +558,130 @@
       </div>
     </section>
 
+    <!-- ================= 04 РЕАЛЬНЫЕ СОБЫТИЯ И СМЕТЫ ================= -->
+    <section id="cases" class="editorial-cases">
+      <div class="container">
+        <div class="cases-header">
+          <span class="section-index">04 Реальные события и сметы</span>
+          <h2 class="section-title">Как складывается бюджет <em>без агентской комиссии</em></h2>
+          <p class="section-lead">Три реальных сценария прошлого сезона: состав программы, тайминг работы команды и прозрачная итоговая смета.</p>
+        </div>
+
+        <div class="cases-list">
+          <!-- Кейс 1 -->
+          <article class="case-row">
+            <div class="case-media">
+              <img src="stage-dance-vertical.jpg" alt="Свадьба в загородной усадьбе" loading="lazy">
+              <span class="case-tag">Свадьба • 65 гостей</span>
+            </div>
+
+            <div class="case-body">
+              <div class="case-top">
+                <h3 class="case-name">Загородная усадьба в Подмосковье</h3>
+                <div class="case-price-block">
+                  <span class="case-price-old">330 000 ₽ через агентство</span>
+                  <span class="case-price-actual">245 000 ₽</span>
+                </div>
+              </div>
+
+              <p class="case-desc">Полное музыкальное и световое сопровождение: от встречи гостей на веранде под живой саксофон до двух танцевальных сетов кавер-группы и постановки первого танца в сценическом свете.</p>
+
+              <dl class="case-specs">
+                <div class="spec-item">
+                  <dt>Состав</dt>
+                  <dd>Саксофон (welcome 1 ч) + Кавер-группа (2 сета по 45 мин)</dd>
+                </div>
+                <div class="spec-item">
+                  <dt>Техника</dt>
+                  <dd>Комплект звука 6 кВт, 12 световых голов, дым-машина, звукорежиссер</dd>
+                </div>
+                <div class="spec-item">
+                  <dt>Экономия</dt>
+                  <dd>85 000 ₽ за счет прямого бронирования артистов и своего райдера</dd>
+                </div>
+              </dl>
+
+              <a href="#calculator" class="case-action">Рассчитать похожий сценарий ↗</a>
+            </div>
+          </article>
+
+          <!-- Кейс 2 -->
+          <article class="case-row">
+            <div class="case-media">
+              <img src="stage-solo-horizontal.jpg" alt="Корпоративный вечер в лофте" loading="lazy">
+              <span class="case-tag">Корпоратив • 110 гостей</span>
+            </div>
+
+            <div class="case-body">
+              <div class="case-top">
+                <h3 class="case-name">Закрытый вечер компании в центре Москвы</h3>
+                <div class="case-price-block">
+                  <span class="case-price-old">260 000 ₽ через агентство</span>
+                  <span class="case-price-actual">190 000 ₽</span>
+                </div>
+              </div>
+
+              <p class="case-desc">Динамичная программа с интерактивным шоу-номером в кульминации вечера и танцевальной частью. Монтаж света и звука выполнен за 3 часа до сбора гостей без остановки работы площадки.</p>
+
+              <dl class="case-specs">
+                <div class="spec-item">
+                  <dt>Состав</dt>
+                  <dd>Вокальный дуэт на сбор гостей + Шоу-программа (1 ч 15 мин)</dd>
+                </div>
+                <div class="spec-item">
+                  <dt>Техника</dt>
+                  <dd>Архитектурная подсветка зала, сценический свет, работа техников</dd>
+                </div>
+                <div class="spec-item">
+                  <dt>Экономия</dt>
+                  <dd>70 000 ₽ без посреднической наценки на подрядчиков</dd>
+                </div>
+              </dl>
+
+              <a href="#calculator" class="case-action">Узнать свободные даты ↗</a>
+            </div>
+          </article>
+
+          <!-- Кейс 3 -->
+          <article class="case-row">
+            <div class="case-media">
+              <img src="sax-vertical.jpg" alt="Камерный юбилей в ресторане" loading="lazy">
+              <span class="case-tag">Юбилей • 30 гостей</span>
+            </div>
+
+            <div class="case-body">
+              <div class="case-top">
+                <h3 class="case-name">Камерный ужин в панорамном ресторане</h3>
+                <div class="case-price-block">
+                  <span class="case-price-old">65 000 ₽ через агентство</span>
+                  <span class="case-price-actual">45 000 ₽</span>
+                </div>
+              </div>
+
+              <p class="case-desc">Деликатное музыкальное оформление без перегруза громкостью: живой саксофон на welcome и сольный вокал во время банкета с индивидуально согласованным плейлистом.</p>
+
+              <dl class="case-specs">
+                <div class="spec-item">
+                  <dt>Состав</dt>
+                  <dd>Сольный саксофон (1 ч) + Вокалист (2 блока по 40 мин)</dd>
+                </div>
+                <div class="spec-item">
+                  <dt>Техника</dt>
+                  <dd>Компактный комплект акустики под камерный зал и радиомикрофоны</dd>
+                </div>
+                <div class="spec-item">
+                  <dt>Экономия</dt>
+                  <dd>20 000 ₽ при заказе двух форматов напрямую у продюсера</dd>
+                </div>
+              </dl>
+
+              <a href="#calculator" class="case-action">Подобрать артистов под зал ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section class="contact" id="contact">
       <div class="container contact-inner">
         <span class="section-tag">Прямой контакт без посредников</span>
@@ -499,15 +694,129 @@
         </div>
       </div>
     </section>
+    <!-- ================= 07 ЧАСТЫЕ ВОПРОСЫ И УСЛОВИЯ РАБОТЫ ================= -->
+    <section id="faq" class="editorial-faq">
+      <div class="container">
+        <div class="faq-layout">
+          <div class="faq-sticky">
+            <span class="section-index">07 Условия и гарантии</span>
+            <h2 class="section-title">Частые вопросы <em>перед бронированием</em></h2>
+            <p class="section-lead">Прозрачные правила фиксации даты, оплаты и технической подготовки площадки без скрытых доплат в день события.</p>
+            <a href="#calculator" class="faq-direct-link">Задать свой вопрос продюсеру ↗</a>
+          </div>
+
+          <div class="faq-list">
+            <div class="faq-item open">
+              <button type="button" class="faq-question" aria-expanded="true">
+                <span>Как фиксируется дата и какой размер предоплаты?</span>
+                <span class="faq-icon"></span>
+              </button>
+              <div class="faq-answer" style="max-height: 220px;">
+                <div class="faq-answer-inner">
+                  Дата закрепляется за вами после согласования программы и внесения предоплаты 30% по официальному договору. Остаток суммы оплачивается в день мероприятия после завершения монтажа и саундчека на площадке.
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-question" aria-expanded="false">
+                <span>Работаете ли вы по договору с юридическими и физическими лицами?</span>
+                <span class="faq-icon"></span>
+              </button>
+              <div class="faq-answer">
+                <div class="faq-answer-inner">
+                  Да, работаем официально: принимаем оплату по безналичному расчёту с закрывающими документами для компаний и корпоративных заказчиков, а также по договору с физическими лицами с выдачей чека.
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-question" aria-expanded="false">
+                <span>Сколько времени нужно на монтаж звука и света до прихода гостей?</span>
+                <span class="faq-icon"></span>
+              </button>
+              <div class="faq-answer">
+                <div class="faq-answer-inner">
+                  Команда приезжает на площадку за 2,5–3 часа до сбора гостей. Все кабельные трассы аккуратно маскируются, а настройка звука и световых сцен завершается строго до открытия зала.
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-question" aria-expanded="false">
+                <span>Можно ли изменить трек-лист и разучить песню для первого танца?</span>
+                <span class="faq-icon"></span>
+              </button>
+              <div class="faq-answer">
+                <div class="faq-answer-inner">
+                  Обязательно. За две недели до события мы согласовываем плейлист и стоп-лист нежелательных композиций, а также бесплатно готовим одну выбранную вами песню в живом исполнении для первого танца или кульминации вечера.
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-question" aria-expanded="false">
+                <span>Какие гарантии предусмотрены на случай форс-мажора с артистом?</span>
+                <span class="faq-icon"></span>
+              </button>
+              <div class="faq-answer">
+                <div class="faq-answer-inner">
+                  Поскольку у нас собственный продюсерский центр и постоянный состав музыкантов, в договоре прописана равноценная замена артиста или специалиста того же уровня без потери качества программы и без изменения сметы.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <a class="brand" href="#top"><span class="brand-name">OLGA</span><span class="brand-subtitle">Stage & Event</span></a>
-      <span>© 2026 OLGA STAGE & EVENT</span>
-      <span>Москва и Московская область</span>
+<footer class="editorial-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">OLGA STAGE &amp; EVENT</div>
+        <p class="footer-tagline">Живая музыка, сценический свет и продюсирование частных и корпоративных событий в Москве и Московской области.</p>
+        <div class="footer-messengers">
+          <a href="#" class="footer-msg-link">Telegram ↗</a>
+          <a href="#" class="footer-msg-link">WhatsApp ↗</a>
+          <a href="tel:+70000000000" class="footer-msg-link">+7 (000) 000-00-00</a>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="footer-col-title">Навигация</h4>
+        <ul class="footer-nav">
+          <li><a href="#philosophy">01 Философия</a></li>
+          <li><a href="#program">02 Программы и цены</a></li>
+          <li><a href="#atmosphere">03 Атмосфера</a></li>
+          <li><a href="#cases">04 Реальные сметы</a></li>
+          <li><a href="#stage-tech">05 Репертуар и свет</a></li>
+          <li><a href="#calculator">06 Персональный расчет</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="footer-col-title">Контакты и график</h4>
+        <ul class="footer-contact-list">
+          <li>Регион работы: Москва и Московская область</li>
+          <li>Прием заявок и консультации: ежедневно с 10:00 до 22:00</li>
+          <li>Прямой контакт продюсера: <a href="tel:+70000000000">+7 (000) 000-00-00</a></li>
+          <li>Почта для смет и райдеров: <a href="mailto:info@olgastage.ru">info@olgastage.ru</a></li>
+        </ul>
+      </div>
     </div>
-  </footer>
+
+    <div class="footer-bottom">
+      <div class="footer-legal">
+        © 2026 OLGA STAGE &amp; EVENT. ИП / Самозанятый [Фамилия Имя Отчество], ИНН [000000000000]. Информация на сайте носит справочный характер и не является публичной офертой.
+      </div>
+      <div>
+        <a href="#privacy" class="footer-policy">Политика конфиденциальности</a>
+      </div>
+    </div>
+  </div>
+</footer>
 
   <dialog class="photo-portal" id="photo-portal" aria-label="Увеличенная фотография с лупой">
     <div class="photo-portal-backdrop" aria-hidden="true"></div>

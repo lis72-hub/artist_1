@@ -132,6 +132,85 @@
     previewVideoOpen?.focus({ preventScroll: true });
   });
 
+  document.querySelectorAll('[data-video-widget]').forEach((videoCard) => {
+    const videoPreview = videoCard.querySelector('[data-program-video-toggle]');
+    const videoBox = videoCard.querySelector('[data-program-video]');
+    const videoPlayer = videoCard.querySelector('[data-program-video-player]');
+    const videoClose = videoCard.querySelector('[data-close-media]');
+    if (!videoPreview || !videoBox || !videoPlayer) return;
+    let autoCloseTimer = null;
+    const clearAutoClose = () => {
+      window.clearTimeout(autoCloseTimer);
+      autoCloseTimer = null;
+    };
+    const setVideoOpen = (open) => {
+      videoBox.classList.toggle('is-open', open);
+      videoCard.classList.toggle('is-video-open', open);
+      videoPreview.setAttribute('aria-expanded', String(open));
+      videoPreview.setAttribute('aria-label', open ? 'Закрыть видео' : 'Открыть видео');
+      if (open) {
+        videoPlayer.play?.().catch(() => {});
+      } else {
+        clearAutoClose();
+        videoPlayer.pause();
+      }
+    };
+    const closeVideoAnimated = () => {
+      if (!videoBox.classList.contains('is-open') || videoBox.classList.contains('is-closing')) return;
+      clearAutoClose();
+      videoClose?.classList.add('is-closing');
+      videoBox.classList.add('is-closing');
+      videoCard.classList.add('is-closing');
+      window.setTimeout(() => {
+        videoClose?.classList.remove('is-closing');
+        videoBox.classList.remove('is-closing');
+        videoCard.classList.remove('is-closing');
+        setVideoOpen(false);
+      }, 520);
+    };
+    videoPreview.addEventListener('click', (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      setVideoOpen(!videoBox.classList.contains('is-open'));
+    });
+    videoPreview.addEventListener('keydown', (event) => {
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      event.preventDefault();
+      event.stopPropagation();
+      setVideoOpen(!videoBox.classList.contains('is-open'));
+    });
+    videoClose?.addEventListener('click', (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      closeVideoAnimated();
+    });
+    videoBox.addEventListener('click', (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+    });
+    document.addEventListener('click', (event) => {
+      if (!videoBox.classList.contains('is-open') || videoBox.classList.contains('is-closing')) return;
+      if (videoBox.contains(event.target)) return;
+      closeVideoAnimated();
+    });
+    if ('IntersectionObserver' in window) {
+      const videoObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!videoBox.classList.contains('is-open')) return;
+          if (entry.isIntersecting) {
+            clearAutoClose();
+          } else if (!autoCloseTimer) {
+            autoCloseTimer = window.setTimeout(() => {
+              autoCloseTimer = null;
+              closeVideoAnimated();
+            }, 2000);
+          }
+        });
+      }, { threshold: 0 });
+      videoObserver.observe(videoBox);
+    }
+  });
+
   const heroFrame = document.querySelector('.hero-frame');
   const heroExpand = document.querySelector('.hero-expand');
   const hoverCapable = window.matchMedia('(hover: hover)');
@@ -475,3 +554,23 @@
     });
   });
 })();
+
+document.querySelectorAll('.faq-question').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const item = btn.closest('.faq-item');
+    const answer = item.querySelector('.faq-answer');
+    const isOpen = item.classList.contains('open');
+
+    document.querySelectorAll('.faq-item').forEach((otherItem) => {
+      otherItem.classList.remove('open');
+      otherItem.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+      otherItem.querySelector('.faq-answer').style.maxHeight = null;
+    });
+
+    if (!isOpen) {
+      item.classList.add('open');
+      btn.setAttribute('aria-expanded', 'true');
+      answer.style.maxHeight = answer.scrollHeight + 'px';
+    }
+  });
+});
